@@ -1,0 +1,6 @@
+{
+  "commands": [
+    "cd backend && go vet ./... && go test ./...",
+    "cd frontend && npm ci && npm test && npm run build"
+  ]
+}
