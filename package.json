@@ -1,0 +1,5 @@
+{
+  "name": "demo-kalender",
+  "private": true,
+  "description": "Penanda stack untuk executor Prosite (izin npm pada akar repo). Kode frontend ada di frontend/; jangan tambahkan dependensi di sini."
+}
