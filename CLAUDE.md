@@ -6,7 +6,9 @@ menambahkannya ke prompt agent, jadi aturan di sini berlaku untuk setiap job.
 ## Struktur
 
 - `backend/`: REST API Go. Module `github.com/prosite-id/demo-kalender/backend`, `go 1.22`, hanya pustaka standar.
-  Jangan menambah dependensi tanpa alasan yang disebut di PR.
+  Jangan menambah dependensi tanpa alasan yang disebut di PR. Lapisannya mengikuti `evrone/go-clean-template`
+  (diadaptasi ke repo ini): untuk setiap perubahan di `backend/`, baca skill `go-clean-backend`
+  di `.prosite/skills/go-clean-backend/SKILL.md`. Executor hanya memuat skill bila `RUNNER_SKILLS` diisi di mesinnya.
   - `cmd/app/`: titik masuk. Jangan menaruh logika bisnis di sini.
   - `config/`: pengaturan dari variabel lingkungan (`PORT`).
   - `internal/entity/`: objek dan aturannya (`Validate`, `ValidateMonth`, `InvalidError`, `ErrNotFound`).
