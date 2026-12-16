@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Kalender</title>
+    <style>
+      body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f5f6fa; color: #1d2433; }
+      main { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; max-width: 1200px; margin: 0 auto; }
+      h2 { margin: 0; font-size: 20px; }
+      .nav { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+      .nav h2 { flex: 1; text-align: center; }
+      .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+      .weekday { font-size: 12px; color: #5d6678; text-align: center; padding: 4px 0; }
+      .cell { background: #fff; border: 1px solid #dfe4ee; border-radius: 8px; min-height: 96px; padding: 6px; font-size: 13px; overflow: hidden; }
+      .cell.outside { background: #eef1f6; color: #9aa3b5; }
+      .day { font-weight: 600; }
+      .event { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-top: 4px; background: #e8edff; border-radius: 6px; padding: 2px 4px; }
+      .event span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .remove { border: 0; background: none; color: #b42318; cursor: pointer; font-size: 12px; padding: 0; }
+      form { background: #fff; border: 1px solid #dfe4ee; border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+      label { font-size: 13px; font-weight: 600; display: grid; gap: 4px; }
+      input, textarea { font: inherit; padding: 8px; border: 1px solid #c9d1e0; border-radius: 8px; }
+      button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #c9d1e0; background: #fff; cursor: pointer; }
+      button[type="submit"] { background: #3b5bdb; border-color: #3b5bdb; color: #fff; }
+      button:disabled { opacity: 0.6; cursor: default; }
+      .notice, .feedback { font-size: 13px; color: #5d6678; min-height: 1.2em; margin: 8px 0 0; }
+      @media (max-width: 760px) { main { grid-template-columns: 1fr; } .cell { min-height: 72px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="calendar" aria-label="Kalender"></section>
+      <form id="new-event" aria-label="Acara baru">
+        <h2>Acara baru</h2>
+        <label>Judul <input id="event-title" name="title" required maxlength="120" /></label>
+        <label>Tanggal <input id="event-date" name="date" type="date" required /></label>
+        <label>Deskripsi <textarea id="event-description" name="description" rows="3" maxlength="1000"></textarea></label>
+        <button type="submit">Simpan acara</button>
+        <p id="event-feedback" class="feedback" role="status"></p>
+      </form>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
